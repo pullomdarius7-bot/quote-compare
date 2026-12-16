@@ -20,15 +20,18 @@ Rulebook, not a diary. History goes to the Progress Logs, to-dos to NEXT STEPS i
   then `export PATH=/root/.dotnet:$PATH`.
 - Tests: `dotnet test` (baseline in the newest Progress Log). Tests first, always.
 - Gotcha: `Microsoft.AspNetCore.Mvc.Testing` must stay on `10.0.*` (newest 11.x only supports net11).
+- `gh pr create` fails here (GraphQL blocked). Use REST: `gh api repos/pullomdarius7-bot/quote-compare/pulls -f title=... -f head=... -f base=main`,
+  merge with `gh api -X PUT .../pulls/<n>/merge`.
+- CI (`build-and-deploy.yml`) runs on PRs and pushes to `main` only, not on other branch pushes.
 
 ## Where things live
 | What | Where |
 | --- | --- |
-| Code | GitHub `pullomdarius7-bot/quote-compare` (public, once D.P. creates it). Until pushed: Drive backup zip |
-| Drive backup + logs | Drive folder "Quote Compare (.NET + Azure)": `quote-compare-code.zip` (has full git history), `YYYY-MM-DD Progress Log` docs |
+| Code | GitHub `pullomdarius7-bot/quote-compare` (public). Default branch `main`; changes go through a branch + PR |
+| Logs + old backup | Drive folder "Quote Compare (.NET + Azure)": `YYYY-MM-DD Progress Log` docs. `quote-compare-code.zip` = pre-GitHub backup (same as PR #1), not updated |
 | Deploy | GitHub Actions `.github/workflows/build-and-deploy.yml` -> Azure App Service (Linux, Free F1). Needs repo secret `AZURE_WEBAPP_PUBLISH_PROFILE` + variable `AZURE_WEBAPP_NAME`; steps in README |
 | How it works / Azure setup steps | `README.md` |
 
 ## Drive rules
-- The Drive connector can't overwrite: upload the new zip, then rename the old one "(OLD - <date>)".
-- Restore: download the zip, unzip, `cd quote-compare && git log` (history is inside).
+- The Drive connector can't overwrite files: upload a new copy, then rename the old one "(OLD - <date>)".
+- Restore code from GitHub (add_repo, then clone). The zip is only a fallback if GitHub is unreachable.
