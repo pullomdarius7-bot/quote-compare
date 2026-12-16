@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/QuoteCompare.Api/QuoteCompare.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/QuoteCompare.Tests/QuoteCompare.Tests.csproj" />
+  </Folder>
+</Solution>
